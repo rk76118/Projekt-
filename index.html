@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hyr</title>
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  min-height: 100vh;
+}
+
+.navbar {
+  max-width: 760px;
+  margin: 16px auto 0;
+  padding: 10px 20px;
+  border: 1px solid;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.wrapper {
+  display: flex;
+  justify-content: center;
+  padding: 50px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+  border: 1px solid;
+}
+
+.tabs {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+.tab.active {
+  font-weight: bold;
+}
+
+form p {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin: 12px 0 6px;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid;
+  padding: 0 10px;
+}
+
+.input-group input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px 0;
+}
+
+.toggle-pass {
+  cursor: pointer;
+}
+
+.error {
+  display: block;
+  min-height: 14px;
+  margin-top: 4px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 0;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.btn-primary,
+.btn-outline {
+  width: 100%;
+  padding: 12px;
+  cursor: pointer;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border: 1px solid;
+  display: none;
+}
+
+.toast.show {
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    margin: 12px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    padding: 16px;
+    border: 1px solid;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+}
+</style>
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#" class="logo">Logo</a>
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#">Ballina</a>
+      <a href="#">Rreth nesh</a>
+      <a href="#">Kontakt</a>
+      <a href="#" class="btn-contact">Na kontaktoni</a>
+    </nav>
+  </header>
+
+  <main class="wrapper">
+    <div class="card">
+
+      <div class="tabs">
+        <a href="login.html" class="tab active">Hyr</a>
+        <a href="register.html" class="tab">Regjistrohu</a>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <h2>Përshëndetje!</h2>
+        <p>Hyni për të vazhduar</p>
+
+        <label for="loginEmail">Email</label>
+        <div class="input-group">
+          <input type="email" id="loginEmail" placeholder="emri@shembull.com">
+        </div>
+        <small class="error" id="loginEmailError"></small>
+
+        <label for="loginPassword">Fjalëkalimi</label>
+        <div class="input-group">
+          <input type="password" id="loginPassword" placeholder="Fjalëkalimi">
+          <button type="button" class="toggle-pass" data-target="loginPassword">Shfaq</button>
+        </div>
+        <small class="error" id="loginPasswordError"></small>
+
+        <div class="row">
+          <label class="checkbox">
+            <input type="checkbox" id="rememberMe">
+            <span>Më mbaj mend</span>
+          </label>
+          <a href="#" id="forgotLink">Keni harruar fjalëkalimin?</a>
+        </div>
+
+        <button type="submit" class="btn-primary">Hyr</button>
+
+        <div class="divider"><span>ose</span></div>
+
+        <button type="button" class="btn-outline" id="smsBtn">Hyr me kod SMS</button>
+      </form>
+
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+document.getElementById("menuToggle").addEventListener("click", () => {
+  document.getElementById("navLinks").classList.toggle("open");
+});
+
+document.querySelectorAll(".toggle-pass").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const input = document.getElementById(btn.dataset.target);
+    const hidden = input.type === "password";
+    input.type = hidden ? "text" : "password";
+    btn.textContent = hidden ? "Fshih" : "Shfaq";
+  });
+});
+
+const emailValid = email => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+function setError(inputId, message) {
+  document.getElementById(inputId + "Error").textContent = message;
+  return message === "";
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 3000);
+}
+
+const getUsers = () => JSON.parse(localStorage.getItem("users") || "[]");
+
+document.querySelectorAll("input").forEach(input => {
+  input.addEventListener("input", () => {
+    if (document.getElementById(input.id + "Error")) setError(input.id, "");
+  });
+});
+
+const loginForm = document.getElementById("loginForm");
+
+const savedEmail = localStorage.getItem("rememberEmail");
+const newEmail = localStorage.getItem("newUserEmail");
+
+if (newEmail) {
+  document.getElementById("loginEmail").value = newEmail;
+  localStorage.removeItem("newUserEmail");
+  showToast("Llogaria u krijua me sukses! Tani mund të hyni.");
+} else if (savedEmail) {
+  document.getElementById("loginEmail").value = savedEmail;
+  document.getElementById("rememberMe").checked = true;
+}
+
+loginForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const ok1 = setError("loginEmail", !email ? "Shkruani email-in" : !emailValid(email) ? "Email-i nuk është valid" : "");
+  const ok2 = setError("loginPassword", !password ? "Shkruani fjalëkalimin" : "");
+  if (!ok1 || !ok2) return;
+
+  const user = getUsers().find(u => u.email === email && u.password === password);
+  if (!user) {
+    showToast("Email-i ose fjalëkalimi është gabim");
+    return;
+  }
+
+  if (document.getElementById("rememberMe").checked) {
+    localStorage.setItem("rememberEmail", email);
+  } else {
+    localStorage.removeItem("rememberEmail");
+  }
+
+  showToast(`Mirë se vini, ${user.name}!`);
+});
+
+document.getElementById("forgotLink").addEventListener("click", e => {
+  e.preventDefault();
+  const email = document.getElementById("loginEmail").value.trim();
+  if (!emailValid(email)) {
+    setError("loginEmail", "Shkruani email-in për ta rikthyer fjalëkalimin");
+    return;
+  }
+  showToast(`Linku për rikthim u dërgua te ${email}`);
+});
+
+document.getElementById("smsBtn").addEventListener("click", () => {
+  const phone = prompt("Shkruani numrin e telefonit:");
+  if (phone && phone.trim().length >= 8) {
+    showToast("Kodi SMS u dërgua në " + phone.trim());
+  } else if (phone !== null) {
+    showToast("Numri i telefonit nuk është valid");
+  }
+});
+</script>
+</body>
+</html>
