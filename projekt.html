@@ -31,6 +31,90 @@
             <a href="#" class="btn-login">Hyr</a>
         </div>
     </div>
+ <div class="main">
+        <div class="box">
+
+            <div class="box-left">
+                <div>
+                    <h2>Mirë se vini!</h2>
+                    <p class="box-text">Krijoni llogarinë tuaj për të rezervuar termine dhe për të parë shërbimet tona online.</p>
+                </div>
+                <p class="box-text">Hapur 24/7<br>038 60 70 70</p>
+            </div>
+
+            <div class="box-right">
+                <h1>Regjistrohu</h1>
+                <p class="small-text">Plotësoni të dhënat më poshtë.</p>
+
+                <form id="form">
+                    <div class="row">
+                        <div class="field">
+                            <label>Emri <span class="red">*</span></label>
+                            <input type="text" required>
+                        </div>
+                        <div class="field">
+                            <label>Mbiemri <span class="red">*</span></label>
+                            <input type="text" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="field">
+                            <label>Email <span class="red">*</span></label>
+                            <input type="email" required>
+                        </div>
+                        <div class="field">
+                            <label>Data e lindjes <span class="red">*</span></label>
+                            <input type="date" required>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label>Qyteti</label>
+                        <select>
+                            <option>Prishtinë</option>
+                            <option>Prizren</option>
+                            <option>Pejë</option>
+                            <option>Gjakovë</option>
+                            <option>Mitrovicë</option>
+                            <option>Ferizaj</option>
+                            <option>Gjilan</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label>Gjinia</label>
+                        <input type="radio" name="gjinia" id="femer" value="femer"> <label for="femer" class="inline">Femër</label>
+                        <input type="radio" name="gjinia" id="mashkull" value="mashkull"> <label for="mashkull" class="inline">Mashkull</label>
+                    </div>
+
+                    <div class="row">
+                        <div class="field">
+                            <label>Fjalëkalimi <span class="red">*</span></label>
+                            <input type="password" id="password" required>
+                            <button type="button" class="btn-show" onclick="showPassword('password')">Shfaq</button>
+                        </div>
+                        <div class="field">
+                            <label>Konfirmo fjalëkalimin <span class="red">*</span></label>
+                            <input type="password" id="password2" required>
+                            <button type="button" class="btn-show" onclick="showPassword('password2')">Shfaq</button>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <input type="checkbox" id="kushtet" required> <label for="kushtet" class="inline">Pranoj kushtet e përdorimit</label>
+                    </div>
+
+                    <p id="message"></p>
+
+                    <button type="submit" class="btn">Krijo llogarinë</button>
+
+                    <p class="small-text center">Keni llogari? <a href="#">Hyni këtu</a></p>
+                </form>
+            </div>
+
+        </div>
+    </div>
 
 </body>
 </html>
