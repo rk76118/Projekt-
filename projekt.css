@@ -248,3 +248,55 @@ input[type="checkbox"] {
     font-size: 14px;
     margin-bottom: 10px;
 }
+
+.footer {
+    background-color: #1e2429;
+    border-top: 4px solid #c8102e;
+    color: white;
+    padding: 40px 60px 20px;
+}
+
+.footer-columns {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.footer-column {
+    width: 25%;
+}
+
+.footer .logo {
+    margin-bottom: 15px;
+}
+
+.footer .logo p {
+    margin-bottom: 0;
+    line-height: 1.1;
+}
+
+.footer-column h4 {
+    margin-bottom: 10px;
+}
+
+.footer-column a,
+.footer-column p {
+    display: block;
+    color: #9ba1a6;
+    font-size: 14px;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.footer-column a:hover {
+    color: white;
+}
+
+.copyright {
+    text-align: center;
+    font-size: 13px;
+    color: #9ba1a6;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #2e3439;
+}
