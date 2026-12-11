@@ -300,3 +300,41 @@ input[type="checkbox"] {
     padding-top: 20px;
     border-top: 1px solid #2e3439;
 }
+
+@media (max-width: 768px) {
+    .topbar,
+    .header {
+        flex-direction: column;
+        padding: 10px 20px;
+        text-align: center;
+    }
+
+    .nav {
+        margin-top: 10px;
+    }
+
+    .nav a {
+        display: inline-block;
+        margin: 5px 8px;
+    }
+
+    .box,
+    .row,
+    .footer-columns {
+        flex-direction: column;
+    }
+
+    .box-left,
+    .box-right,
+    .footer-column {
+        width: 100%;
+    }
+
+    .row {
+        gap: 0;
+    }
+
+    .footer {
+        padding: 30px 20px 20px;
+    }
+}
