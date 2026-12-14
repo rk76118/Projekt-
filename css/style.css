@@ -492,7 +492,7 @@ button {
 
 .box-left {
     width: 40%;
-    background: #1e2429;
+    background: linear-gradient(180deg, #3d5f83, #263b4d);
     color: white;
     padding: 40px;
     display: flex;
