@@ -1,4 +1,4 @@
-/* ===== Baza ===== */
+
 * {
     margin: 0;
     padding: 0;
@@ -31,7 +31,7 @@ button {
     display: none !important;
 }
 
-/* ===== Butonat ===== */
+
 .btn {
     display: inline-block;
     padding: 10px 24px;
@@ -71,7 +71,7 @@ button {
     font-size: 16px;
 }
 
-/* ===== Header ===== */
+
 .topbar {
     background-color: #1e2429;
     color: white;
@@ -125,7 +125,7 @@ button {
     color: #c8102e;
 }
 
-/* ===== Pjesët e përbashkëta ===== */
+
 .section {
     max-width: 1200px;
     margin: 0 auto;
@@ -187,7 +187,7 @@ button {
     color: white;
 }
 
-/* ===== Ballina ===== */
+
 .slider {
     position: relative;
     height: 520px;
@@ -210,11 +210,11 @@ button {
 }
 
 .slide-2 {
-    background-image: url("../images/slide-2.svg");
+    background-image: url("../images/slide-2.webp");
 }
 
 .slide-3 {
-    background-image: url("../images/slide-3.svg");
+    background-image: url("../images/slide-3.webp");
 }
 
 .slide.active {
@@ -431,7 +431,6 @@ button {
     margin-top: 20px;
 }
 
-/* ===== Paketat ===== */
 .tabs {
     margin-bottom: 35px;
     display: flex;
@@ -474,7 +473,7 @@ button {
     color: #5f6468;
 }
 
-/* ===== Formularët ===== */
+
 .account {
     padding: 50px 20px;
     background-color: #ffffff;
@@ -636,7 +635,7 @@ input[type="checkbox"] {
     color: #c8102e;
 }
 
-/* ===== Footer ===== */
+
 .footer {
     background-color: #1e2429;
     border-top: 4px solid #c8102e;
@@ -698,7 +697,6 @@ input[type="checkbox"] {
     border-top: 1px solid #2e3439;
 }
 
-/* ===== Tablet ===== */
 @media (max-width: 1024px) {
     .topbar,
     .header {
@@ -725,7 +723,7 @@ input[type="checkbox"] {
     }
 }
 
-/* ===== Celular ===== */
+
 @media (max-width: 768px) {
     .topbar,
     .box,
